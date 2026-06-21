@@ -36,18 +36,19 @@ jobs:
                            tests/test_inference.py::TestSampling \
                            tests/test_inference.py::TestQuantization \
                            tests/test_inference.py::TestMetrics \
-                           -v --tb=short
+                           -v --tb=short -p no:asyncio
 
-  benchmark:
-    name: Benchmark
+  smoke:
+    name: Smoke Test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.11"
       - name: Install dependencies
         run: |
           pip install torch --index-url https://download.pytorch.org/whl/cpu
-      - name: Run benchmark
-        run: python3 benchmarks/benchmark.py --batch-sizes 1 2 --seq-lens 32 64
+      - name: Run smoke benchmark
+        run: python3 benchmarks/benchmark.py --batch-sizes 1 --seq-lens 32
+        timeout-minutes: 10

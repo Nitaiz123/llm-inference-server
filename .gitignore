@@ -13,5 +13,7 @@ htmlcov/
 *.pt
 *.bin
 *.safetensors
-models/
 checkpoints/
+# Model weight directories (not source code)
+pretrained_models/
+weights/
